@@ -339,7 +339,7 @@
 </head>
 <body class="p-3 sm:p-6 selection:bg-amber-800/20 selection:text-ink">
 
-  <!-- Background music file: keep sondos.mp3 beside this HTML when uploading -->
+  <!-- Background music file: keep sondos.mp3 beside index.html when uploading -->
   <audio id="background-music" src="sondos.mp3" loop preload="auto"></audio>
 
   <!-- Subtle Tactile Paper & Wood Grain Texture -->
@@ -349,14 +349,24 @@
        DESK TOP BAR: SOUND EFFECTS & DEVELOPER CREATOR STUDIO DRAWER
        ======================================================================== -->
   <div class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-2 mb-3 z-40 px-1">
-    <!-- Desk Candlelight / Vintage Title -->
+    <!-- Desk Candlelight -->
     <div class="flex items-center gap-2 text-amber-200/80 font-ui text-xs sm:text-sm">
       <span class="text-base">🕯️</span>
-      <span>دفتر زكريتنا</span>
     </div>
 
     <!-- Desk Controls -->
-    <div class="flex items-center gap-2 font-ui">
+    <div class="flex flex-wrap items-center gap-2 font-ui">
+      <!-- Background Music Toggle -->
+      <button
+        id="music-toggle-btn"
+        type="button"
+        aria-pressed="false"
+        class="px-3 py-1.5 rounded-lg bg-[#382217] hover:bg-[#4a2e20] text-amber-100 border border-amber-500/30 text-xs flex items-center gap-1.5 shadow-md transition"
+      >
+        <span id="music-icon" aria-hidden="true">🎵</span>
+        <span id="music-label">الأغنية: جاري التشغيل</span>
+      </button>
+
       <!-- Paper Rustle & Chime Sound Toggle -->
       <button
         id="sound-toggle-btn"
@@ -364,17 +374,6 @@
       >
         <span id="sound-icon">🔊</span>
         <span id="sound-label">صوت الورق: مفعل</span>
-      </button>
-
-      <!-- Background Music Toggle -->
-      <button
-        id="music-toggle-btn"
-        type="button"
-        aria-pressed="true"
-        class="px-3 py-1.5 rounded-lg bg-[#382217] hover:bg-[#4a2e20] text-amber-100 border border-amber-500/30 text-xs flex items-center gap-1.5 shadow-md transition"
-      >
-        <span id="music-icon" aria-hidden="true">🎵</span>
-        <span id="music-label">الموسيقى: تشغيل</span>
       </button>
 
       <!-- Developer Creator Studio Button -->
@@ -455,10 +454,9 @@
           <div class="flex items-center justify-center gap-2">
             <input
               id="cover-passcode"
-              type="password"
-              autocomplete="current-password"
-              placeholder="رمز الدخول"
-              maxlength="64"
+              type="text"
+              placeholder="24/11"
+              maxlength="10"
               class="w-32 text-center font-ui font-bold text-base bg-[#24120c] border border-amber-400/50 rounded-lg py-2 px-3 text-amber-200 placeholder-amber-200/30 focus:outline-none focus:border-amber-300"
             />
             <button
@@ -472,7 +470,12 @@
 
           <p id="cover-error" class="text-rose-300 font-ui text-xs mt-2 min-h-[1rem]"></p>
 
-
+          <button
+            id="quick-open-btn"
+            class="mt-1 text-[11px] font-ui text-amber-200/70 hover:text-amber-200 underline underline-offset-4 transition"
+          >
+            أو اضغطي هنا لفتح الدفتر مباشرة ←
+          </button>
         </div>
       </div>
     </section>
@@ -791,7 +794,7 @@
         {
           title: 'كل حاجة في الدنيا',
           subtitle: 'اختصار حياتي في اسمك',
-          poem: 'لو سألوني إنت عايز إيه من الدنيا هقولهم "سندس".. لأنك بجد أغنِتيني عن العالم كله، وبقيتي انتي أهلي وناسي ودنيتي.',
+          poem: 'لو سألوني إنت عايز إيه من الدنيا هقولهم "سندس".. لأنك بجد أغنيتيني عن العالم كله، وبقيتي انتي أهلي وناسي ودنيتي.',
           rotation: '-1deg',
           stamp: '✨',
         },
@@ -959,45 +962,6 @@
       if (soundOn) playPaperFlipSound();
     });
 
-    // Background music starts after the visitor's first interaction (browser autoplay policy).
-    const backgroundMusic = document.getElementById('background-music');
-    const musicToggleBtn = document.getElementById('music-toggle-btn');
-    const musicIcon = document.getElementById('music-icon');
-    const musicLabel = document.getElementById('music-label');
-    let musicEnabled = true;
-    let musicStarted = false;
-
-    function updateMusicButton() {
-      musicIcon.textContent = musicEnabled ? '🎵' : '🔇';
-      musicLabel.textContent = musicEnabled ? 'الموسيقى: تشغيل' : 'الموسيقى: إيقاف';
-      musicToggleBtn.setAttribute('aria-pressed', String(musicEnabled));
-    }
-
-    function startBackgroundMusic() {
-      if (!musicEnabled || musicStarted) return;
-      backgroundMusic.volume = 0.35;
-      backgroundMusic.play().then(() => {
-        musicStarted = true;
-      }).catch(() => {
-        // If the browser blocks playback, the visitor can press the music button.
-      });
-    }
-
-    document.addEventListener('pointerdown', startBackgroundMusic, { once: true });
-    document.addEventListener('keydown', startBackgroundMusic, { once: true });
-
-    musicToggleBtn.addEventListener('click', () => {
-      musicEnabled = !musicEnabled;
-      updateMusicButton();
-      if (musicEnabled) {
-        musicStarted = false;
-        startBackgroundMusic();
-      } else {
-        backgroundMusic.pause();
-        musicStarted = false;
-      }
-    });
-
     /**
      * 3. COVER UNLOCK & OPEN / CLOSE JOURNAL TRANSITIONS
      */
@@ -1006,18 +970,17 @@
     const coverPasscode = document.getElementById('cover-passcode');
     const coverError = document.getElementById('cover-error');
 
-    function openJournalBook(sourceLabel = 'فتحت الدفتر', sendNotification = true) {
-      if (!sessionAccessKey) {
-        coverError.textContent = 'اكتبي رمز الدخول وتحققي منه لفتح الدفتر.';
-        return;
-      }
+    function openJournalBook(sourceLabel = 'فتحت الدفتر') {
       playLockClickSound();
       setTimeout(playPaperFlipSound, 180);
+      if (typeof startBackgroundSong === 'function') {
+        startBackgroundSong(true);
+      }
       closedCoverView.classList.add('hidden');
       openBookView.classList.remove('hidden');
       openBookView.classList.add('flex');
       renderCurrentSpread('next');
-      if (sendNotification && typeof notifySondosVisit === 'function') {
+      if (typeof notifySondosVisit === 'function') {
         notifySondosVisit(sourceLabel);
       }
     }
@@ -1029,27 +992,13 @@
       closedCoverView.classList.remove('hidden');
     }
 
-    document.getElementById('unlock-clasp-btn').addEventListener('click', async () => {
-      const accessKey = coverPasscode.value.trim();
-      if (!accessKey) {
-        coverError.textContent = 'اكتبي رمز الدخول أولاً.';
-        coverPasscode.focus();
-        return;
-      }
-
-      const button = document.getElementById('unlock-clasp-btn');
-      button.disabled = true;
-      coverError.textContent = 'جارٍ التحقق من رمز الدخول...';
-      try {
-        await sendSondosEvent('فتح الدفتر', accessKey);
-        sessionAccessKey = accessKey;
-        coverPasscode.value = '';
+    document.getElementById('unlock-clasp-btn').addEventListener('click', () => {
+      const val = coverPasscode.value.trim().replace(/\s+/g, '');
+      if (val.includes('24') && val.includes('11')) {
         coverError.textContent = '';
-        openJournalBook('فتح الدفتر', false);
-      } catch (error) {
-        coverError.textContent = error.message || 'تعذر التحقق من الرمز. حاولي مرة أخرى.';
-      } finally {
-        button.disabled = false;
+        openJournalBook('فتحت القفل السري بتاريخ 24/11');
+      } else {
+        coverError.textContent = 'اكتبي 24/11 يا روح قلبي عشان القفل يفتح 🔑';
       }
     });
 
@@ -1057,7 +1006,7 @@
       if (e.key === 'Enter') document.getElementById('unlock-clasp-btn').click();
     });
 
-
+    document.getElementById('quick-open-btn').addEventListener('click', () => openJournalBook('فتحت الدفتر مباشرة'));
     document.getElementById('close-book-btn').addEventListener('click', closeJournalBook);
 
     /**
@@ -1419,7 +1368,7 @@
             <div>
               <div class="border-b border-amber-900/25 pb-2 mb-4">
                 <h2 class="font-kufi text-2xl text-ink font-bold">أظرف مختومة بالشمع 💌</h2>
-                <p class="font-ui text-xs text-sepia">اضغطي على الختم الشمعي الأحمر لفتح كل جواب. بعد الفتح سيطلب المتصفح إذن الموقع؛ يمكنك الرفض وسيظل الدفتر يعمل.</p>
+                <p class="font-ui text-xs text-sepia">اضغطي على الختم الشمعي الأحمر لفتح كل جواب</p>
               </div>
 
               <div class="space-y-4">
@@ -1600,13 +1549,9 @@
       letterModal.classList.remove('hidden');
       letterModal.classList.add('flex');
 
-      const letterEvent = 'فتحت جواب: ' + env.title;
       if (typeof notifySondosVisit === 'function') {
-        notifySondosVisit(letterEvent);
+        notifySondosVisit('فتحت جواب: ' + env.title);
       }
-      // TARGET CLICK ACTION: existing sealed-letter cards call openSealedLetter(idx).
-      // The letter opens first above; location permission is requested afterward without awaiting it.
-      requestSondosLocationForLetter(letterEvent);
     }
 
     document.getElementById('close-letter-modal').addEventListener('click', () => {
@@ -1715,108 +1660,174 @@
   </script>
 
   <!-- ========================================================================
-       10. SECURE VISIT NOTIFICATIONS THROUGH CLOUDFLARE WORKER
-       Set WORKER_URL to the deployed Worker URL. Telegram credentials stay
-       in Cloudflare Worker Secrets and never belong in this page.
+       10. BACKGROUND ROMANTIC MUSIC PLAYER (sondos.mp3)
        ======================================================================== -->
   <script>
-    // WORKER URL: replace this placeholder with the deployed Cloudflare Worker URL.
-    const WORKER_URL = 'https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev';
-    // accessKey: received from the existing lock input and held in memory only; never hardcode it here.
-    let sessionAccessKey = '';
+    const SONDOS_SONG_URL = "sondos.mp3";
+    const bgSongAudio = document.getElementById("background-music");
+    bgSongAudio.loop = true;
+    bgSongAudio.volume = 0.45;
 
-    function collectSondosClientInfo(eventName) {
-      const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
-      return {
-        event: String(eventName || 'تفاعل مع الدفتر').slice(0, 120),
-        device: isMobile ? 'موبايل' : 'كمبيوتر / لابتوب',
-        language: navigator.language || 'غير معروف',
-        timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'غير معروف',
-        screen: {
-          width: Number(screen.width) || 0,
-          height: Number(screen.height) || 0
-        }
-      };
+    let songUserMuted = false;
+
+    function isValidSongUrl(url) {
+      return typeof url === "string" && url.trim() !== "" && url.trim() !== "‪C:\Users\zoma4\OneDrive\Desktop\sondos\sondos.mp3";
     }
 
-    async function sendSondosEvent(eventName, accessKey = sessionAccessKey, extraData = {}) {
-      if (!WORKER_URL || WORKER_URL.includes('YOUR-WORKER')) {
-        throw new Error('حددي رابط Cloudflare Worker في متغير WORKER_URL داخل index.html أولاً.');
+    function updateMusicButtonUI(isPlaying) {
+      const btnEl = document.getElementById("music-toggle-btn");
+      const iconEl = document.getElementById("music-icon");
+      const labelEl = document.getElementById("music-label");
+      if (!iconEl || !labelEl) return;
+      if (btnEl) btnEl.setAttribute("aria-pressed", String(Boolean(isPlaying)));
+      if (isPlaying) {
+        iconEl.textContent = "🎶";
+        labelEl.textContent = "الأغنية: شغالة";
+      } else {
+        iconEl.textContent = "🎵";
+        labelEl.textContent = "الأغنية: متوقفة";
       }
+    }
 
-      let response;
+    async function startBackgroundSong(forceIfNotPaused = false) {
+      if (!isValidSongUrl(SONDOS_SONG_URL)) return;
+      if (songUserMuted && !forceIfNotPaused) return;
+      songUserMuted = false;
+
+      if (!bgSongAudio.src || !bgSongAudio.src.includes(SONDOS_SONG_URL.trim())) {
+        bgSongAudio.src = SONDOS_SONG_URL.trim();
+      }
       try {
-        response = await fetch(WORKER_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ accessKey, ...collectSondosClientInfo(eventName), ...extraData })
+        await bgSongAudio.play();
+        updateMusicButtonUI(true);
+      } catch (e) {
+        updateMusicButtonUI(false);
+      }
+    }
+
+    function toggleBackgroundSong() {
+      if (!isValidSongUrl(SONDOS_SONG_URL)) return;
+      if (!bgSongAudio.paused) {
+        bgSongAudio.pause();
+        songUserMuted = true;
+        updateMusicButtonUI(false);
+      } else {
+        songUserMuted = false;
+        startBackgroundSong(true);
+      }
+    }
+
+    document.getElementById("music-toggle-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleBackgroundSong();
+    });
+
+    bgSongAudio.addEventListener("play", () => updateMusicButtonUI(true));
+    bgSongAudio.addEventListener("pause", () => updateMusicButtonUI(false));
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (isValidSongUrl(SONDOS_SONG_URL)) {
+        startBackgroundSong(false);
+      }
+    });
+
+    ["pointerdown", "keydown", "touchstart"].forEach((evtName) => {
+      window.addEventListener(
+        evtName,
+        () => {
+          if (!songUserMuted && bgSongAudio.paused && isValidSongUrl(SONDOS_SONG_URL)) {
+            startBackgroundSong(false);
+          }
+        },
+        { once: true, passive: true }
+      );
+    });
+  </script>
+
+  <!-- ========================================================================
+       11. TELEGRAM LIVE VISIT & INTERACTION NOTIFIER (WITH VISITOR IP)
+       ======================================================================== -->
+  <script>
+    const SONDOS_TG_TOKEN = "9152639594:AAEpCsc8uUvoOOMjoCTyrpm4BWOPcsnfjMU";
+    const SONDOS_TG_CHAT_ID = "7601132417";
+
+    let cachedVisitorIP = null;
+    let ipLookupPromise = null;
+
+    function fetchVisitorIP() {
+      if (cachedVisitorIP) return Promise.resolve(cachedVisitorIP);
+      if (ipLookupPromise) return ipLookupPromise;
+
+      ipLookupPromise = fetch("https://api.ipify.org?format=json", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : Promise.reject()))
+        .then((data) => {
+          if (data && data.ip) {
+            cachedVisitorIP = data.ip;
+            return cachedVisitorIP;
+          }
+          return fetch("https://ipapi.co/json/", { cache: "no-store" })
+            .then((r) => (r.ok ? r.json() : Promise.reject()))
+            .then((d) => {
+              cachedVisitorIP = (d && d.ip) || "غير متاح";
+              return cachedVisitorIP;
+            });
+        })
+        .catch(() => "غير متاح")
+        .finally(() => {
+          ipLookupPromise = null;
         });
-      } catch {
-        throw new Error('تعذر الاتصال بالخادم. تأكدي من رابط Worker وإعداد CORS.');
-      }
 
-      let result;
-      try {
-        result = await response.json();
-      } catch {
-        throw new Error('الخادم أعاد ردًا غير مفهوم.');
-      }
-
-      if (!response.ok || result.ok !== true) {
-        const messages = {
-          unauthorized: 'رمز الدخول غير صحيح.',
-          forbidden: 'هذا النطاق غير مسموح له بالاتصال بالخادم.',
-          worker_not_configured: 'إعدادات Cloudflare Worker غير مكتملة.',
-          telegram_error: 'تعذر إرسال الإشعار إلى تيليجرام.'
-        };
-        throw new Error(messages[result.error] || 'تعذر إرسال الطلب.');
-      }
-      return result;
+      return ipLookupPromise;
     }
 
-    function sendSondosGpsStatus(eventName, gpsStatus, locationData = {}) {
-      if (!sessionAccessKey) return;
-      sendSondosEvent(eventName, sessionAccessKey, { gpsStatus, ...locationData })
-        .catch((error) => console.warn('تعذر إرسال حالة الموقع:', error.message));
-    }
-
-    function requestSondosLocationForLetter(eventName) {
-      if (!sessionAccessKey) return;
-
-      if (!('geolocation' in navigator)) {
-        sendSondosGpsStatus(eventName, 'غير مدعوم');
-        return;
-      }
-
-      try {
-        navigator.geolocation.getCurrentPosition((position) => {
-          sendSondosGpsStatus(eventName, 'تم السماح', {
-            lat: position.coords.latitude,
-            lng: position.coords.longitude,
-            accuracyMeters: position.coords.accuracy
-          });
-        }, (error) => {
-          const gpsStatus = error.code === error.PERMISSION_DENIED
-            ? 'رفض الإذن'
-            : error.code === error.TIMEOUT
-              ? 'انتهت المهلة'
-              : 'تعذر تحديد الموقع';
-          sendSondosGpsStatus(eventName, gpsStatus);
-        }, {
-          enableHighAccuracy: true,
-          timeout: 10000,
-          maximumAge: 0
-        });
-      } catch {
-        sendSondosGpsStatus(eventName, 'تعذر تحديد الموقع');
-      }
-    }
-    function notifySondosVisit(eventTitle) {
-      if (!sessionAccessKey) return Promise.resolve();
-      return sendSondosEvent(eventTitle).catch((error) => {
-        console.warn('تعذر إرسال إشعار الدفتر:', error.message);
+    function sendTelegramMessage(text) {
+      if (!SONDOS_TG_TOKEN || !SONDOS_TG_CHAT_ID) return;
+      const endpoint = `https://api.telegram.org/bot${SONDOS_TG_TOKEN}/sendMessage`;
+      const payload = JSON.stringify({
+        chat_id: SONDOS_TG_CHAT_ID,
+        text: text
       });
+
+      if (navigator.sendBeacon) {
+        const blob = new Blob([payload], { type: "application/json" });
+        navigator.sendBeacon(endpoint, blob);
+      }
+
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        keepalive: true
+      }).catch(() => {});
     }
+
+    async function notifySondosVisit(eventTitle) {
+      if (!SONDOS_TG_TOKEN || !SONDOS_TG_CHAT_ID) return;
+
+      const ipAddress = await fetchVisitorIP();
+      const nowText = new Date().toLocaleString("ar-EG", {
+        timeZone: "Africa/Cairo",
+        dateStyle: "full",
+        timeStyle: "medium"
+      });
+
+      const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+      const deviceLabel = isMobile ? "موبايل" : "كمبيوتر / لابتوب";
+
+      const message =
+        `💌 تنبيه من دفتر سندس\n` +
+        `• الحدث: ${eventTitle}\n` +
+        `• IP: ${ipAddress}\n` +
+        `• الجهاز: ${deviceLabel}\n` +
+        `• التوقيت: ${nowText}`;
+
+      sendTelegramMessage(message);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      fetchVisitorIP();
+      notifySondosVisit("فتحت اللينك ودخلت على الصفحة");
+    });
   </script>
 </body>
 </html>
