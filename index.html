@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كتاب حكايتنا — إلى سندس 📖</title>
+
+  <!-- Google Fonts: Amiri (Literary Serif), Reem Kufi (Calligraphy), Aref Ruqaa (Handwriting), Cairo (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Amiri', 'serif'],
+            kufi: ['Reem Kufi', 'sans-serif'],
+            hand: ['Aref Ruqaa', 'cursive'],
+            ui: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            mahogany: '#24150e',
+            walnut: '#331e14',
+            leather: '#5c281b',
+            leatherDark: '#3d1910',
+            parchment: '#f5ebd6',
+            parchmentDark: '#e6d5b3',
+            ink: '#2d1e15',
+            sepia: '#6b4c35',
+            goldFoil: '#d4af37',
+            crimsonWax: '#8b1e24',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. MAHOGANY WOOD DESK & AMBIENT LIGHTING
+       ========================================================================== */
+    :root {
+      --desk-dark: #1d110b;
+      --desk-mid: #2f1b12;
+      --leather-main: #592619;
+      --leather-deep: #38150d;
+      --paper-light: #f6eedc;
+      --paper-aged: #e8d8b9;
+      --ink-brown: #2c1d13;
+      --gold-brass: #d4af37;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--desk-dark);
+      background-image:
+        radial-gradient(ellipse at 50% 42%, rgba(255, 214, 153, 0.13) 0%, rgba(18, 10, 6, 0.88) 78%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 2px,
+          transparent 2px,
+          transparent 14px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.22) 0px,
+          rgba(0, 0, 0, 0.22) 1px,
+          transparent 1px,
+          transparent 28px
+        );
+      color: var(--ink-brown);
+      font-family: 'Amiri', serif;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Subtle SVG Noise Overlay for Tactile Paper & Wood Realism */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* ==========================================================================
+       2. LEATHER JOURNAL COVER & BRASS LOCKET CLASP
+       ========================================================================== */
+    .leather-surface {
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.07), transparent 60%),
+        linear-gradient(135deg, #632b1c 0%, #4b1f14 55%, #34130b 100%);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.78),
+        0 8px 20px rgba(0, 0, 0, 0.6),
+        inset 0 2px 4px rgba(255, 220, 180, 0.16),
+        inset 0 -4px 10px rgba(0, 0, 0, 0.65);
+      border: 2px solid #2b0f08;
+    }
+
+    .stitched-border {
+      border: 2px dashed rgba(212, 175, 55, 0.55);
+      box-shadow: inset 0 0 0 4px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Embossed Gold Foil Text */
+    .gold-foil-text {
+      background: linear-gradient(180deg, #fff0b3 0%, #e5c158 45%, #b58922 85%, #f3d778 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.75));
+    }
+
+    /* Brass Corner Protectors */
+    .brass-corner {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      background: radial-gradient(circle at 30% 30%, #f5dc82, #b88a28 70%, #785512 100%);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+      z-index: 15;
+    }
+    .brass-tl { top: -2px; left: -2px; clip-path: polygon(0 0, 100% 0, 0 100%); border-top-left-radius: 14px; }
+    .brass-tr { top: -2px; right: -2px; clip-path: polygon(0 0, 100% 0, 100% 100%); border-top-right-radius: 14px; }
+    .brass-bl { bottom: -2px; left: -2px; clip-path: polygon(0 0, 0 100%, 100% 100%); border-bottom-left-radius: 14px; }
+    .brass-br { bottom: -2px; right: -2px; clip-path: polygon(100% 0, 0 100%, 100% 100%); border-bottom-right-radius: 14px; }
+
+    /* Brass Clasp Strap */
+    .brass-clasp {
+      background: linear-gradient(145deg, #f3d673, #b58624 65%, #7a5610);
+      border: 1px solid #ffecb3;
+      box-shadow: -6px 6px 16px rgba(0, 0, 0, 0.65), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* ==========================================================================
+       3. AGED PARCHMENT PAPER, SPINE CREASE & RULED LINES
+       ========================================================================== */
+    .parchment-page {
+      background-color: var(--paper-light);
+      background-image:
+        radial-gradient(ellipse at center, rgba(255, 252, 244, 0.65) 0%, rgba(224, 202, 162, 0.55) 100%),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          rgba(139, 94, 60, 0.14) 32px
+        );
+      box-shadow: inset 0 0 38px rgba(139, 94, 60, 0.24);
+      position: relative;
+    }
+
+    /* Center Book Spine Shadow (Desktop Two-Page Spread) */
+    @media (min-width: 1024px) {
+      .page-right-spine {
+        box-shadow:
+          inset 28px 0 36px -14px rgba(45, 25, 12, 0.36),
+          inset 0 0 30px rgba(139, 94, 60, 0.2);
+      }
+      .page-left-spine {
+        box-shadow:
+          inset -28px 0 36px -14px rgba(45, 25, 12, 0.36),
+          inset 0 0 30px rgba(139, 94, 60, 0.2);
+      }
+    }
+
+    /* Stacked Paper Edge Thickness Effect */
+    .book-stack-shadow {
+      box-shadow:
+        0 25px 55px rgba(0, 0, 0, 0.75),
+        0 5px 0 #e6d7b9,
+        0 7px 1px #cbb692,
+        0 10px 0 #dfd0b0,
+        0 12px 1px #bfa882,
+        0 15px 0 #d5c3a1,
+        0 19px 12px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Realistic 3D Page Flip Animation */
+    .book-viewport {
+      perspective: 2200px;
+    }
+
+    .spread-animate-next {
+      animation: pageTurnNext 0.58s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+      transform-origin: center center;
+    }
+
+    .spread-animate-prev {
+      animation: pageTurnPrev 0.58s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+      transform-origin: center center;
+    }
+
+    @keyframes pageTurnNext {
+      0% {
+        opacity: 0.45;
+        transform: rotateY(14deg) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: rotateY(0deg) scale(1);
+      }
+    }
+
+    @keyframes pageTurnPrev {
+      0% {
+        opacity: 0.45;
+        transform: rotateY(-14deg) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: rotateY(0deg) scale(1);
+      }
+    }
+
+    /* ==========================================================================
+       4. VINTAGE SCRAPBOOK ELEMENTS (POLAROIDS, WASHI TAPE, WAX SEALS, STAMPS)
+       ========================================================================== */
+    .polaroid-frame {
+      background: #fdfbf7;
+      padding: 10px 10px 34px 10px;
+      box-shadow:
+        0 8px 20px rgba(44, 29, 19, 0.24),
+        0 2px 4px rgba(44, 29, 19, 0.16);
+      border: 1px solid #e5dccb;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .polaroid-frame:hover {
+      transform: scale(1.04) rotate(0deg) !important;
+      box-shadow: 0 16px 32px rgba(44, 29, 19, 0.34);
+      z-index: 25;
+    }
+
+    /* Translucent Washi Tape */
+    .washi-tape {
+      position: absolute;
+      height: 22px;
+      width: 84px;
+      background: rgba(219, 179, 128, 0.58);
+      backdrop-filter: blur(1px);
+      border-left: 2px dotted rgba(120, 85, 50, 0.35);
+      border-right: 2px dotted rgba(120, 85, 50, 0.35);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .washi-rose {
+      background: rgba(196, 116, 116, 0.45);
+    }
+
+    /* Crimson Embossed Wax Seal */
+    .wax-seal-btn {
+      background: radial-gradient(circle at 32% 28%, #c9343b, #8b1e24 68%, #540d11 100%);
+      box-shadow:
+        0 5px 12px rgba(56, 10, 13, 0.48),
+        inset 0 2px 4px rgba(255, 200, 200, 0.35),
+        inset 0 -3px 6px rgba(40, 5, 8, 0.6);
+      border: 2px solid rgba(110, 20, 25, 0.8);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.08) rotate(-5deg);
+      box-shadow: 0 8px 18px rgba(139, 30, 36, 0.58);
+    }
+
+    /* Vintage Postage Stamp Edge */
+    .postage-stamp {
+      background: #f9f3e3;
+      padding: 6px;
+      border: 3px dotted #b89f7d;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Coffee Ring Stain */
+    .coffee-stain {
+      position: absolute;
+      width: 115px;
+      height: 115px;
+      border-radius: 50%;
+      border: 5px solid rgba(115, 73, 40, 0.11);
+      box-shadow: inset 0 0 12px rgba(115, 73, 40, 0.08);
+      pointer-events: none;
+    }
+
+    /* Right-edge Index Bookmark Tabs */
+    .index-tab {
+      writing-mode: horizontal-tb;
+      border-radius: 0 10px 10px 0;
+      box-shadow: -3px 3px 8px rgba(0, 0, 0, 0.4);
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .index-tab:hover {
+      transform: translateX(-4px);
+      filter: brightness(1.08);
+    }
+    .index-tab.active-tab {
+      transform: translateX(-8px);
+      font-weight: 700;
+      box-shadow: -4px 4px 12px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Red Velvet Hanging Ribbon Bookmark */
+    .velvet-ribbon {
+      background: linear-gradient(90deg, #6e1218 0%, #a31d26 50%, #590c11 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Custom Scrollbar inside Pages */
+    .page-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .page-scroll::-webkit-scrollbar-track {
+      background: rgba(139, 94, 60, 0.08);
+    }
+    .page-scroll::-webkit-scrollbar-thumb {
+      background: rgba(139, 94, 60, 0.35);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-6 selection:bg-amber-800/20 selection:text-ink">
+
+  <!-- Background music file: keep sondos.mp3 beside this HTML when uploading -->
+  <audio id="background-music" src="sondos.mp3" loop preload="auto"></audio>
+
+  <!-- Subtle Tactile Paper & Wood Grain Texture -->
+  <div class="grain-overlay"></div>
+
+  <!-- ========================================================================
+       DESK TOP BAR: SOUND EFFECTS & DEVELOPER CREATOR STUDIO DRAWER
+       ======================================================================== -->
+  <div class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-2 mb-3 z-40 px-1">
+    <!-- Desk Candlelight / Vintage Title -->
+    <div class="flex items-center gap-2 text-amber-200/80 font-ui text-xs sm:text-sm">
+      <span class="text-base">🕯️</span>
+      <span>دفتر زكريتنا</span>
+    </div>
+
+    <!-- Desk Controls -->
+    <div class="flex items-center gap-2 font-ui">
+      <!-- Paper Rustle & Chime Sound Toggle -->
+      <button
+        id="sound-toggle-btn"
+        class="px-3 py-1.5 rounded-lg bg-[#382217] hover:bg-[#4a2e20] text-amber-100 border border-amber-500/30 text-xs flex items-center gap-1.5 shadow-md transition"
+      >
+        <span id="sound-icon">🔊</span>
+        <span id="sound-label">صوت الورق: مفعل</span>
+      </button>
+
+      <!-- Background Music Toggle -->
+      <button
+        id="music-toggle-btn"
+        type="button"
+        aria-pressed="true"
+        class="px-3 py-1.5 rounded-lg bg-[#382217] hover:bg-[#4a2e20] text-amber-100 border border-amber-500/30 text-xs flex items-center gap-1.5 shadow-md transition"
+      >
+        <span id="music-icon" aria-hidden="true">🎵</span>
+        <span id="music-label">الموسيقى: تشغيل</span>
+      </button>
+
+      <!-- Developer Creator Studio Button -->
+      <button
+        id="open-studio-btn"
+        class="px-3.5 py-1.5 rounded-lg bg-gradient-to-b from-[#d4af37] to-[#a8821d] hover:brightness-105 text-[#24150e] font-bold text-xs flex items-center gap-1.5 shadow-md transition"
+      >
+        <span>✒️</span>
+        <span>تخصيص الدفتر للمبرمج</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN BOOK STAGE (CLOSED LEATHER COVER OR OPEN TWO-PAGE SPREAD)
+       ======================================================================== -->
+  <div class="book-viewport w-full max-w-6xl relative flex items-center justify-center my-auto">
+
+    <!-- ======================================================================
+         STAGE A: CLOSED VINTAGE LEATHER JOURNAL COVER (الغلاف الجلدي)
+         ====================================================================== -->
+    <section
+      id="closed-cover-view"
+      class="w-full max-w-xl leather-surface rounded-2xl p-5 sm:p-8 relative transition-all duration-700"
+    >
+      <!-- Brass Corner Protectors -->
+      <div class="brass-corner brass-tl"></div>
+      <div class="brass-corner brass-tr"></div>
+      <div class="brass-corner brass-bl"></div>
+      <div class="brass-corner brass-br"></div>
+
+      <!-- Hanging Velvet Ribbon -->
+      <div class="velvet-ribbon w-7 h-16 absolute -bottom-11 left-12 z-20"></div>
+
+      <!-- Spine Binding Ridges on Right Side (Arabic RTL Book Spine) -->
+      <div class="hidden sm:flex flex-col justify-between py-12 absolute top-0 bottom-0 right-3 w-2 opacity-45 pointer-events-none">
+        <div class="h-3 bg-black/70 rounded-full shadow"></div>
+        <div class="h-3 bg-black/70 rounded-full shadow"></div>
+        <div class="h-3 bg-black/70 rounded-full shadow"></div>
+        <div class="h-3 bg-black/70 rounded-full shadow"></div>
+      </div>
+
+      <!-- Stitched Leather Inner Frame -->
+      <div class="stitched-border rounded-xl p-6 sm:p-10 text-center relative">
+        <!-- Vintage Floral Ornament SVG -->
+        <svg viewBox="0 0 220 36" class="w-44 h-8 mx-auto mb-3 opacity-85">
+          <path d="M10 18 Q 60 2 110 18 T 210 18" fill="none" stroke="#d4af37" stroke-width="1.5" />
+          <circle cx="110" cy="18" r="4" fill="#d4af37" />
+          <circle cx="60" cy="11" r="2" fill="#d4af37" />
+          <circle cx="160" cy="25" r="2" fill="#d4af37" />
+        </svg>
+
+        <p class="text-amber-200/80 font-serif text-base sm:text-lg tracking-wide mb-2">
+          مخطوطة حب وذكريات لا تُنسى
+        </p>
+
+        <h1 class="font-kufi text-3xl sm:text-5xl font-bold gold-foil-text leading-snug mb-3">
+          كتاب حكايتنا
+        </h1>
+
+        <h2 class="font-hand text-2xl sm:text-4xl text-amber-100 mb-6">
+          إلى سندس.. كل دنيتي ❤️
+        </h2>
+
+        <!-- Embossed Center Medallion with Dates -->
+        <div class="inline-block px-5 py-2.5 rounded-full border border-amber-400/40 bg-black/25 mb-7">
+          <span class="text-amber-200 font-serif text-sm sm:text-base tracking-wider">
+            ١٨ / ١٠ &nbsp;•&nbsp; ٢٠ / ١١ &nbsp;•&nbsp; ٢٤ / ١١
+          </span>
+        </div>
+
+        <!-- Brass Locket Clasp & Secret Date Unlock -->
+        <div class="bg-black/30 border border-amber-500/30 rounded-xl p-4 sm:p-5 max-w-sm mx-auto">
+          <p class="text-amber-100/90 font-ui text-xs mb-3">
+            افتحي قفل الدفتر بكتابة تاريخ اليوم اللي قولنا فيه لبعض "بحبك" (مثال: <strong class="text-amber-300">24/11</strong>)
+          </p>
+
+          <div class="flex items-center justify-center gap-2">
+            <input
+              id="cover-passcode"
+              type="text"
+              placeholder="24/11"
+              maxlength="10"
+              class="w-32 text-center font-ui font-bold text-base bg-[#24120c] border border-amber-400/50 rounded-lg py-2 px-3 text-amber-200 placeholder-amber-200/30 focus:outline-none focus:border-amber-300"
+            />
+            <button
+              id="unlock-clasp-btn"
+              class="brass-clasp px-4 py-2 rounded-lg font-ui font-bold text-xs sm:text-sm text-[#261409] flex items-center gap-1.5 cursor-pointer"
+            >
+              <span>🔑</span>
+              <span>افتحي القفل</span>
+            </button>
+          </div>
+
+          <p id="cover-error" class="text-rose-300 font-ui text-xs mt-2 min-h-[1rem]"></p>
+
+          <button
+            id="quick-open-btn"
+            class="mt-1 text-[11px] font-ui text-amber-200/70 hover:text-amber-200 underline underline-offset-4 transition"
+          >
+            أو اضغطي هنا لفتح الدفتر مباشرة ←
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STAGE B: OPEN VINTAGE SCRAPBOOK (TWO-PAGE SPREAD ON DESKTOP)
+         ====================================================================== -->
+    <section
+      id="open-book-view"
+      class="hidden w-full flex-col items-center relative"
+    >
+      <!-- Outer Leather Binding Frame around Open Pages -->
+      <div class="w-full leather-surface rounded-2xl p-2.5 sm:p-4 relative">
+        <!-- Brass Corners on Open Book -->
+        <div class="brass-corner brass-tl"></div>
+        <div class="brass-corner brass-tr"></div>
+        <div class="brass-corner brass-bl"></div>
+        <div class="brass-corner brass-br"></div>
+
+        <!-- Hanging Red Velvet Bookmark -->
+        <div class="velvet-ribbon w-6 h-14 absolute -bottom-10 left-16 z-30 hidden sm:block"></div>
+
+        <!-- Right-Edge Colored Index Tabs (Desktop & Tablet) -->
+        <nav
+          id="book-index-tabs"
+          aria-label="فصول الدفتر"
+          class="hidden md:flex flex-col gap-2 absolute -left-24 top-12 z-20 font-ui text-xs"
+        >
+          <button data-spread="0" class="index-tab active-tab bg-[#8b1e24] text-amber-50 px-3 py-2 text-right">
+            ١. الإهداء وبدايتنا
+          </button>
+          <button data-spread="1" class="index-tab bg-[#2f5d50] text-amber-50 px-3 py-2 text-right">
+            ٢. المحطات الثلاث
+          </button>
+          <button data-spread="2" class="index-tab bg-[#9e6b2b] text-amber-50 px-3 py-2 text-right">
+            ٣. إنتي مين في حياتي
+          </button>
+          <button data-spread="3" class="index-tab bg-[#5c3a63] text-amber-50 px-3 py-2 text-right">
+            ٤. ألبوم صورنا
+          </button>
+          <button data-spread="4" class="index-tab bg-[#7a2e2e] text-amber-50 px-3 py-2 text-right">
+             أظرف مختومة
+          </button>
+        </nav>
+
+        <!-- Two-Page Parchment Container -->
+        <div
+          id="book-pages-container"
+          class="book-stack-shadow rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 min-h-[560px] lg:h-[630px] bg-[#e6d5b3] relative"
+        >
+          <!-- Center Spine Divider Line (Desktop) -->
+          <div class="hidden lg:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[3px] bg-gradient-to-b from-amber-950/30 via-amber-950/50 to-amber-950/30 z-20 pointer-events-none"></div>
+
+          <!-- RIGHT PAGE (الصفحة اليمنى) -->
+          <div
+            id="right-page-slot"
+            class="parchment-page page-right-spine p-5 sm:p-8 overflow-y-auto page-scroll relative border-b lg:border-b-0 border-amber-900/20"
+          >
+            <!-- Dynamic Content Injected Here -->
+          </div>
+
+          <!-- LEFT PAGE (الصفحة اليسرى) -->
+          <div
+            id="left-page-slot"
+            class="parchment-page page-left-spine p-5 sm:p-8 overflow-y-auto page-scroll relative"
+          >
+            <!-- Dynamic Content Injected Here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Page Navigation Bar (Mobile Tabs + Prev/Next Page Flippers) -->
+      <div class="w-full mt-5 flex flex-col sm:flex-row items-center justify-between gap-3 px-2 font-ui">
+        <!-- Previous Page Button -->
+        <button
+          id="prev-spread-btn"
+          class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#3d2317] hover:bg-[#523020] disabled:opacity-40 text-amber-100 border border-amber-500/30 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-lg transition"
+        >
+          <span>→</span>
+          <span>الصفحة السابقة</span>
+        </button>
+
+        <!-- Spread Indicator Dots & Chapter Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-1.5" id="mobile-chapter-pills">
+          <button data-spread="0" class="mob-pill px-2.5 py-1 rounded-md text-xs bg-amber-500 text-mahogany font-bold">الإهداء</button>
+          <button data-spread="1" class="mob-pill px-2.5 py-1 rounded-md text-xs bg-[#3d2317] text-amber-200">تواريخنا</button>
+          <button data-spread="2" class="mob-pill px-2.5 py-1 rounded-md text-xs bg-[#3d2317] text-amber-200">٥ أدوار</button>
+          <button data-spread="3" class="mob-pill px-2.5 py-1 rounded-md text-xs bg-[#3d2317] text-amber-200">صورنا</button>
+          <button data-spread="4" class="mob-pill px-2.5 py-1 rounded-md text-xs bg-[#3d2317] text-amber-200">جوابات</button>
+          <button id="close-book-btn" class="px-2.5 py-1 rounded-md text-xs bg-rose-950 text-rose-200 border border-rose-500/30 mr-1">
+            قفل الدفتر 🔒
+          </button>
+        </div>
+
+        <!-- Next Page Button -->
+        <button
+          id="next-spread-btn"
+          class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-b from-[#d4af37] to-[#a8821d] hover:brightness-105 disabled:opacity-40 text-[#24150e] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg transition"
+        >
+          <span>اقلبي الصفحة</span>
+          <span>←</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 1: POLAROID LIGHTBOX / POSTCARD READER
+       ======================================================================== -->
+  <div id="polaroid-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="parchment-page max-w-md w-full rounded-xl p-6 border-4 border-[#5c281b] shadow-2xl relative text-center">
+      <button
+        id="close-polaroid-modal"
+        class="absolute top-3 left-3 w-8 h-8 rounded-full bg-[#5c281b] text-amber-100 font-ui text-sm flex items-center justify-center hover:scale-105 transition"
+      >
+        ✕
+      </button>
+      <div id="modal-polaroid-visual" class="mb-4 rounded overflow-hidden border border-amber-900/20"></div>
+      <span id="modal-polaroid-date" class="inline-block px-3 py-0.5 rounded-full bg-amber-900/10 text-sepia font-ui text-xs mb-2"></span>
+      <h3 id="modal-polaroid-title" class="font-hand text-3xl text-ink mb-2"></h3>
+      <p id="modal-polaroid-story" class="font-serif text-lg text-ink/90 leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: UNFOLDED VINTAGE LETTER MODAL (WHEN WAX SEAL IS BROKEN)
+       ======================================================================== -->
+  <div id="letter-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="parchment-page max-w-lg w-full rounded-xl p-6 sm:p-8 border-2 border-amber-900/40 shadow-2xl relative">
+      <button
+        id="close-letter-modal"
+        class="absolute top-4 left-4 w-8 h-8 rounded-full bg-[#8b1e24] text-amber-50 font-ui text-sm flex items-center justify-center hover:scale-105 transition"
+      >
+        ✕
+      </button>
+
+      <!-- Postage Stamp & Wax Header -->
+      <div class="flex items-center justify-between border-b border-amber-900/20 pb-3 mb-4">
+        <div class="postage-stamp text-center w-16">
+          <div class="text-lg">🕊️</div>
+          <div class="font-ui text-[9px] text-sepia font-bold">بريد القلب</div>
+        </div>
+        <div class="text-center flex-1 px-2">
+          <span class="font-ui text-[11px] text-crimsonWax font-bold">تم فضّ الختم الشمعي</span>
+          <h3 id="modal-letter-heading" class="font-hand text-2xl sm:text-3xl text-ink mt-0.5"></h3>
+        </div>
+        <div class="w-10 h-10 rounded-full wax-seal-btn flex items-center justify-center text-amber-100 text-sm">
+          ❤
+        </div>
+      </div>
+
+      <div class="py-2">
+        <p id="modal-letter-content" class="font-serif text-xl sm:text-2xl text-ink leading-loose whitespace-pre-line"></p>
+      </div>
+
+      <div class="mt-5 pt-3 border-t border-amber-900/15 flex justify-between items-center font-hand text-xl text-crimsonWax">
+        <span>إلى سندس.. كل عمري</span>
+        <span>حبيبك ❤️</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: DEVELOPER CREATOR STUDIO (إضافة صور وذكريات وتصدير الموقع)
+       ======================================================================== -->
+  <div id="studio-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-y-auto font-ui">
+    <div class="bg-[#26160f] border-2 border-amber-500/40 text-amber-50 max-w-2xl w-full rounded-2xl p-6 sm:p-8 shadow-2xl my-8 relative">
+      <div class="flex items-center justify-between border-b border-amber-500/20 pb-4 mb-5">
+        <div>
+          <h3 class="text-lg sm:text-xl font-bold text-amber-300 flex items-center gap-2">
+            <span>✒️</span>
+            <span>استوديو المبرمج — تخصيص دفتر سندس</span>
+          </h3>
+          <p class="text-xs text-amber-200/70 mt-1">
+            ارفع صوركم الحقيقية أو ضيف ذكريات جديدة، أو حمّل نسخة HTML كاملة بكل صوركم جاهزة للرفع!
+          </p>
+        </div>
+        <button id="close-studio-btn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- Form to Add New Polaroid Memory -->
+      <form id="add-polaroid-form" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-amber-200 mb-1">عنوان الصورة / الذكرى</label>
+            <input
+              type="text"
+              id="studio-title"
+              required
+              placeholder="مثلاً: أحلى ضحكة في الدنيا"
+              class="w-full bg-black/35 border border-amber-500/30 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
+            />
+          </div>
+          <div>
+            <label class="block text-xs text-amber-200 mb-1">التاريخ</label>
+            <input
+              type="text"
+              id="studio-date"
+              required
+              placeholder="مثلاً: 24 / 11 / 2026"
+              class="w-full bg-black/35 border border-amber-500/30 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-amber-200 mb-1">اختار صورة من جهازك (يتم ضغطها تلقائياً لحفظها في الدفتر)</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <label class="flex-1 cursor-pointer bg-amber-500/15 hover:bg-amber-500/25 border border-dashed border-amber-400/50 rounded-lg p-3 text-center text-xs text-amber-200 transition">
+              <span id="file-upload-label">📸 اضغط لاختيار صورة من جهازك أو موبايلك</span>
+              <input type="file" id="studio-file-input" accept="image/*" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-amber-200 mb-1">الكلام المكتوب بخط الإيد تحت الصورة</label>
+          <textarea
+            id="studio-story"
+            rows="2"
+            required
+            placeholder="اكتب جملة حلوة عن اللحظة دي..."
+            class="w-full bg-black/35 border border-amber-500/30 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 pt-2">
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-lg bg-gradient-to-b from-[#d4af37] to-[#a8821d] text-[#24150e] font-bold text-xs sm:text-sm hover:brightness-105 transition"
+          >
+            + إلصاق الصورة في الألبوم
+          </button>
+
+          <button
+            type="button"
+            id="download-standalone-btn"
+            class="px-4 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-xs transition"
+          >
+            ⬇️ تحميل نسخة HTML كاملة بالصور للنشر
+          </button>
+
+          <button
+            type="button"
+            id="reset-journal-btn"
+            class="px-3.5 py-2.5 rounded-lg bg-rose-950 hover:bg-rose-900 text-rose-200 text-xs transition"
+          >
+            إعادة ضبط
+          </button>
+        </div>
+        <p id="studio-feedback" class="text-xs text-emerald-400 min-h-[1rem]"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: SCRAPBOOK ENGINE, SOUND SYNTHESIS, LIVE COUNTER & STORAGE
+       ======================================================================== -->
+  <script>
+    /**
+     * 1. JOURNAL DATA MODEL (EXACT DATES: 18/10/2026, 20/11/2026, 24/11/2026)
+     */
+    const INITIAL_JOURNAL_DATA = {
+      milestones: [
+        {
+          dateISO: '2026-10-18T00:00:00',
+          dateLabel: '18 / 10 / 2026',
+          title: 'أول مرة شوفنا بعض واتكلمنا',
+          note: 'اليوم اللي اتكتبت فيه أول سطور حكايتنا.. أول مرة أشوفك وأتكلم معاكي، ومن اللحظة دي وأنا قلبي حس إنك مش زي أي حد في الدنيا.',
+          tag: 'البداية',
+        },
+        {
+          dateISO: '2026-11-20T00:00:00',
+          dateLabel: '20 / 11 / 2026',
+          title: 'يوم ما قولتلك إني بحبك',
+          note: 'اليوم اللي مقدرتش أخبي فيه أكتر من كده.. طلعت الكلمة من قلبي لقلبك: "بحبك يا سندس"، وكانت أصدق لحظة عشتها في حياتي.',
+          tag: 'الاعتراف',
+        },
+        {
+          dateISO: '2026-11-24T00:00:00',
+          dateLabel: '24 / 11 / 2026',
+          title: 'يوم ما قولنا لبعض بنحب بعض',
+          note: 'أجمل يوم في عمري كله.. لما قولنا لبعض بنحب بعض رسمي، وبقيتي إنتي دنيتي وحياتي كلها.',
+          tag: 'عهد الحب',
+        },
+      ],
+      roles: [
+        {
+          title: 'بنتي',
+          subtitle: 'أغلى حتة من قلبي',
+          poem: 'بشوف فيكي براءة الدنيا كلها.. بخاف عليكي من نسمة الهوا، وبفرح بضحكتك كأني ملكت الدنيا، وهفضل دايماً أدلعك وأطبطب عليكي مهما كبرنا.',
+          rotation: '-2deg',
+          stamp: '🎀',
+        },
+        {
+          title: 'حبيبتي',
+          subtitle: 'اللي مالية عيني وقلبي',
+          poem: 'بحبك وبعشقك بموت.. مفيش حد مالي عينيا غيرك إنتي وبس، كل تفصيلة فيكي بتخليني أحبك أكتر من اليوم اللي قبله.',
+          rotation: '1.5deg',
+          stamp: '❤️',
+        },
+        {
+          title: 'صاحبتي',
+          subtitle: 'ونسي وضحكتي وكاتمة أسراري',
+          poem: 'أحلى قعدة وأحلى كلام بيكون معاكي إنتي.. صاحبتي اللي بحكيلها كل حاجة من غير خوف، وضحكتنا سوا بتنسيني تعب الدنيا.',
+          rotation: '-1.5deg',
+          stamp: '☕',
+        },
+        {
+          title: 'مراتي',
+          subtitle: 'شريكة عمري وبيتي وأماني',
+          poem: 'إنتي البيت اللي برتاح فيه، والست اللي اخترتها تكمل معايا باقي عمري على الحلوة والمرة.. وجودك جنبي هو أعظم نعمة.',
+          rotation: '2deg',
+          stamp: '💍',
+        },
+        {
+          title: 'كل حاجة في الدنيا',
+          subtitle: 'اختصار حياتي في اسمك',
+          poem: 'لو سألوني إنت عايز إيه من الدنيا هقولهم "سندس".. لأنك بجد أغنِتيني عن العالم كله، وبقيتي انتي أهلي وناسي ودنيتي.',
+          rotation: '-1deg',
+          stamp: '✨',
+        },
+      ],
+      polaroids: [
+        {
+          id: 101,
+          title: 'أول لقاء وكلام (18/10)',
+          date: '18 / 10 / 2026',
+          story: 'من أول مرة شوفنا بعض واتكلمنا يوم 18/10، وأنا متأكد إن ربنا بعتلي أجمل هدية في حياتي.',
+          image: '',
+          illustration: 'meeting',
+          rot: '-2.5deg',
+        },
+        {
+          id: 102,
+          title: 'لحظة الاعتراف (20/11)',
+          date: '20 / 11 / 2026',
+          story: 'يوم 20/11 لما قولتلك إني بحبك.. قلبي كان بيدق كأنه أول مرة يعيش.',
+          image: '',
+          illustration: 'confession',
+          rot: '2deg',
+        },
+        {
+          id: 103,
+          title: 'بقينا لبعض (24/11)',
+          date: '24 / 11 / 2026',
+          story: 'يوم 24/11 لما قولنا لبعض بنحب بعض.. التاريخ ده محفور في روحي للأبد.',
+          image: '',
+          illustration: 'forever',
+          rot: '-1.5deg',
+        },
+        {
+          id: 104,
+          title: 'ضحكتك اللي بترد الروح',
+          date: 'كل يوم معاكي',
+          story: 'مفيش حد مالي عينيا غيرك يا سندس.. ضحكتك لوحدها كفيلة تنور أيامي كلها.',
+          image: '',
+          illustration: 'smile',
+          rot: '2.5deg',
+        },
+      ],
+      envelopes: [
+        {
+          title: 'افتحيها لما تكوني زعلانة',
+          tag: 'طبطبة لقلبك',
+          body: 'يا روح قلبي، أوعى أشوف زعل في عيونك الحلوة دي أبداً.. مهما حصل ومهما الدنيا ضايقتك، افتكري إن في راجل في ضهرك مستعد يحارب الدنيا كلها عشان يشوف ابتسامتك. تعالي احكيلي وفضفضي، وأنا جنبك دايماً يا بنتي وحبيبتي.',
+        },
+        {
+          title: 'افتحيها لما توحشيني',
+          tag: 'رسالة شوق',
+          body: 'لو فتحتي الظرف ده عشان وحشتك، فاعرفي إني في اللحظة دي بالذات بفكر فيكي ومشتاقلك أضعاف! إنتي في بالي في كل ثانية، وصوتك وضحكتك مبيفارقوش خيالي لحظة واحدة.',
+        },
+        {
+          title: 'افتحيها لما تحبي تفتكري قد إيه بعشقك',
+          tag: 'عهد حب أبدي',
+          body: 'بحبك وبعشقك بموت يا سندس.. إنتي بنتي وحبيبتي وصاحبتي ومراتي وكل حاجة في الدنيا. لا حد مالي عينيا غيرك، ولا عمري هتمنى حد غيرك يشاركني عمري كله.',
+        },
+      ],
+    };
+
+    // State Initialization
+    const STORAGE_KEY = 'sondos_classic_scrapbook_v1';
+    let journalData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(INITIAL_JOURNAL_DATA);
+    let currentSpread = 0; // 0 to 4 (5 two-page spreads = 10 pages total)
+    const TOTAL_SPREADS = 5;
+
+    function persistJournal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(journalData));
+    }
+
+    /**
+     * 2. TACTILE SOUND ENGINE (WEB AUDIO API — PAPER RUSTLE, LOCK CLICK, WAX POP)
+     */
+    let soundOn = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    // Realistic Crisp Paper Flip Swoosh
+    function playPaperFlipSound() {
+      if (!soundOn) return;
+      try {
+        const ctx = getAudioCtx();
+        const duration = 0.28;
+        const bufferSize = ctx.sampleRate * duration;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+
+        for (let i = 0; i < bufferSize; i++) {
+          const env = Math.sin((i / bufferSize) * Math.PI);
+          data[i] = (Math.random() * 2 - 1) * env * 0.35;
+        }
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(950, ctx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(2400, ctx.currentTime + duration);
+        filter.Q.value = 1.4;
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.25, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + duration);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start();
+      } catch (e) {}
+    }
+
+    // Metallic Brass Clasp Click
+    function playLockClickSound() {
+      if (!soundOn) return;
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.exponentialRampToValueAtTime(320, now + 0.12);
+        gain.gain.setValueAtTime(0.25, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.14);
+      } catch (e) {}
+    }
+
+    // Wax Seal Break Pop
+    function playWaxBreakSound() {
+      if (!soundOn) return;
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(260, now);
+        osc.frequency.exponentialRampToValueAtTime(95, now + 0.15);
+        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.17);
+      } catch (e) {}
+    }
+
+    document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+      soundOn = !soundOn;
+      document.getElementById('sound-icon').textContent = soundOn ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = soundOn ? 'صوت الورق: مفعل' : 'صوت الورق: صامت';
+      if (soundOn) playPaperFlipSound();
+    });
+
+    // Background music starts after the visitor's first interaction (browser autoplay policy).
+    const backgroundMusic = document.getElementById('background-music');
+    const musicToggleBtn = document.getElementById('music-toggle-btn');
+    const musicIcon = document.getElementById('music-icon');
+    const musicLabel = document.getElementById('music-label');
+    let musicEnabled = true;
+    let musicStarted = false;
+
+    function updateMusicButton() {
+      musicIcon.textContent = musicEnabled ? '🎵' : '🔇';
+      musicLabel.textContent = musicEnabled ? 'الموسيقى: تشغيل' : 'الموسيقى: إيقاف';
+      musicToggleBtn.setAttribute('aria-pressed', String(musicEnabled));
+    }
+
+    function startBackgroundMusic() {
+      if (!musicEnabled || musicStarted) return;
+      backgroundMusic.volume = 0.35;
+      backgroundMusic.play().then(() => {
+        musicStarted = true;
+      }).catch(() => {
+        // If the browser blocks playback, the visitor can press the music button.
+      });
+    }
+
+    document.addEventListener('pointerdown', startBackgroundMusic, { once: true });
+    document.addEventListener('keydown', startBackgroundMusic, { once: true });
+
+    musicToggleBtn.addEventListener('click', () => {
+      musicEnabled = !musicEnabled;
+      updateMusicButton();
+      if (musicEnabled) {
+        musicStarted = false;
+        startBackgroundMusic();
+      } else {
+        backgroundMusic.pause();
+        musicStarted = false;
+      }
+    });
+
+    /**
+     * 3. COVER UNLOCK & OPEN / CLOSE JOURNAL TRANSITIONS
+     */
+    const closedCoverView = document.getElementById('closed-cover-view');
+    const openBookView = document.getElementById('open-book-view');
+    const coverPasscode = document.getElementById('cover-passcode');
+    const coverError = document.getElementById('cover-error');
+
+    function openJournalBook(sourceLabel = 'فتحت الدفتر') {
+      playLockClickSound();
+      setTimeout(playPaperFlipSound, 180);
+      closedCoverView.classList.add('hidden');
+      openBookView.classList.remove('hidden');
+      openBookView.classList.add('flex');
+      renderCurrentSpread('next');
+      if (typeof notifySondosVisit === 'function') {
+        notifySondosVisit(sourceLabel);
+      }
+    }
+
+    function closeJournalBook() {
+      playPaperFlipSound();
+      openBookView.classList.add('hidden');
+      openBookView.classList.remove('flex');
+      closedCoverView.classList.remove('hidden');
+    }
+
+    document.getElementById('unlock-clasp-btn').addEventListener('click', () => {
+      const val = coverPasscode.value.trim().replace(/\s+/g, '');
+      if (val.includes('24') && val.includes('11')) {
+        coverError.textContent = '';
+        openJournalBook('فتحت القفل السري بتاريخ 24/11');
+      } else {
+        coverError.textContent = 'اكتبي 24/11 يا روح قلبي عشان القفل يفتح 🔑';
+      }
+    });
+
+    coverPasscode.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('unlock-clasp-btn').click();
+    });
+
+    document.getElementById('quick-open-btn').addEventListener('click', () => openJournalBook('فتحت الدفتر مباشرة'));
+    document.getElementById('close-book-btn').addEventListener('click', closeJournalBook);
+
+    /**
+     * 4. VINTAGE ARTISTIC SVG ILLUSTRATIONS FOR POLAROIDS (ZERO EXTERNAL IMAGES)
+     */
+    function buildVintageIllustrationSVG(type) {
+      if (type === 'meeting') {
+        return `
+          <svg viewBox="0 0 320 200" class="w-full h-40 bg-[#efe3c8]">
+            <rect width="320" height="200" fill="#efe3c8" />
+            <circle cx="250" cy="48" r="24" fill="#d4af37" opacity="0.45" />
+            <path d="M0 155 Q 90 120 180 150 T 320 140 L 320 200 L 0 200 Z" fill="#c9b18a" opacity="0.5" />
+            <text x="160" y="95" text-anchor="middle" font-family="Aref Ruqaa" font-size="24" fill="#5c281b">أول نظرة وكلام</text>
+            <text x="160" y="124" text-anchor="middle" font-family="Amiri" font-size="16" fill="#6b4c35">18 / 10 / 2026</text>
+          </svg>`;
+      }
+      if (type === 'confession') {
+        return `
+          <svg viewBox="0 0 320 200" class="w-full h-40 bg-[#f2e2d5]">
+            <rect width="320" height="200" fill="#f2e2d5" />
+            <circle cx="160" cy="100" r="65" fill="none" stroke="#8b1e24" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5" />
+            <text x="160" y="95" text-anchor="middle" font-family="Aref Ruqaa" font-size="25" fill="#8b1e24">قولتلك بحبك ❤️</text>
+            <text x="160" y="124" text-anchor="middle" font-family="Amiri" font-size="16" fill="#5c281b">20 / 11 / 2026</text>
+          </svg>`;
+      }
+      if (type === 'forever') {
+        return `
+          <svg viewBox="0 0 320 200" class="w-full h-40 bg-[#eadbc0]">
+            <rect width="320" height="200" fill="#eadbc0" />
+            <rect x="16" y="16" width="288" height="168" fill="none" stroke="#b58922" stroke-width="1.5" />
+            <text x="160" y="95" text-anchor="middle" font-family="Aref Ruqaa" font-size="24" fill="#2d1e15">بنحب بعض 💍</text>
+            <text x="160" y="124" text-anchor="middle" font-family="Amiri" font-size="16" fill="#8b1e24">24 / 11 / 2026</text>
+          </svg>`;
+      }
+      return `
+        <svg viewBox="0 0 320 200" class="w-full h-40 bg-[#f4ead5]">
+          <rect width="320" height="200" fill="#f4ead5" />
+          <text x="160" y="95" text-anchor="middle" font-family="Aref Ruqaa" font-size="23" fill="#5c281b">يا أجمل سندس ✨</text>
+          <text x="160" y="124" text-anchor="middle" font-family="Amiri" font-size="15" fill="#6b4c35">مفيش حد مالي عينيا غيرك</text>
+        </svg>`;
+    }
+
+    /**
+     * 5. RENDER TWO-PAGE SPREADS (5 SPREADS = 10 PAGES)
+     */
+    function renderCurrentSpread(direction = 'next') {
+      const container = document.getElementById('book-pages-container');
+      const rightSlot = document.getElementById('right-page-slot');
+      const leftSlot = document.getElementById('left-page-slot');
+
+      // Trigger 3D Page Turn Animation
+      container.classList.remove('spread-animate-next', 'spread-animate-prev');
+      void container.offsetWidth; // Force reflow
+      container.classList.add(direction === 'next' ? 'spread-animate-next' : 'spread-animate-prev');
+
+      // Update Tabs & Mobile Pills
+      document.querySelectorAll('.index-tab').forEach((tab, idx) => {
+        tab.classList.toggle('active-tab', idx === currentSpread);
+      });
+      document.querySelectorAll('.mob-pill').forEach((pill, idx) => {
+        if (idx === currentSpread) {
+          pill.className = 'mob-pill px-2.5 py-1 rounded-md text-xs bg-amber-500 text-mahogany font-bold';
+        } else {
+          pill.className = 'mob-pill px-2.5 py-1 rounded-md text-xs bg-[#3d2317] text-amber-200';
+        }
+      });
+
+      // Update Prev/Next Button Disabled States
+      document.getElementById('prev-spread-btn').disabled = currentSpread === 0;
+      document.getElementById('next-spread-btn').disabled = currentSpread === TOTAL_SPREADS - 1;
+
+      // Render Spread Content
+      if (currentSpread === 0) {
+        rightSlot.innerHTML = `
+          <div class="coffee-stain -bottom-6 -left-6"></div>
+          <div class="h-full flex flex-col justify-between border-2 border-amber-900/25 rounded-lg p-5 sm:p-6 relative">
+            <div class="text-center">
+              <span class="font-ui text-[11px] tracking-widest text-sepia uppercase">صفحة الإهداء • Ex-Libris</span>
+              <div class="w-16 h-0.5 bg-amber-900/30 mx-auto my-2"></div>
+            </div>
+
+            <div class="my-auto text-center space-y-4">
+              <div class="inline-block px-4 py-1 border border-crimsonWax/40 rounded-full text-crimsonWax font-ui text-xs font-bold">
+                مخطوطة خاصة جداً
+              </div>
+              <h2 class="font-kufi text-3xl sm:text-4xl text-ink font-bold leading-snug">
+                إلى سندس..
+              </h2>
+              <p class="font-hand text-2xl sm:text-3xl text-crimsonWax leading-relaxed">
+                "بنتي، حبيبتي، صاحبتي، مراتي، وكل حاجة في الدنيا"
+              </p>
+              <p class="font-serif text-lg sm:text-xl text-ink/90 leading-relaxed max-w-md mx-auto">
+                عملتلك الدفتر ده بإيدي عشان يفضل شاهد على كل لحظة حلوة عشناها سوا، وعلى حبي ليكي اللي بيكبر في قلبي كل ثانية..
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 border-t border-amber-900/20 text-xs font-ui text-sepia">
+              <span>صفحة ١</span>
+              <span>مفيش حد مالي عينيا غيرك ❤️</span>
+            </div>
+          </div>
+        `;
+
+        leftSlot.innerHTML = `
+          <div class="h-full flex flex-col justify-between relative">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-kufi text-2xl text-ink font-bold">فهرس حكايتنا 📖</h3>
+                <div class="postage-stamp text-center">
+                  <span class="text-base">🌹</span>
+                  <div class="font-ui text-[8px] text-sepia">٢٠٢٦</div>
+                </div>
+              </div>
+
+              <p class="font-serif text-base sm:text-lg text-sepia mb-5">
+                اقلبي الصفحات أو اختاري أي فصل من الفهرس عشان تتفرجي على ذكرياتنا:
+              </p>
+
+              <ul class="space-y-3 font-serif text-lg sm:text-xl">
+                <li onclick="goToSpread(1)" class="cursor-pointer flex items-center justify-between border-b border-dotted border-amber-900/35 pb-2 hover:text-crimsonWax transition">
+                  <span>١. المحطات الثلاث (18/10 • 20/11 • 24/11)</span>
+                  <span class="font-ui text-xs text-sepia">ص ٣-٤ ←</span>
+                </li>
+                <li onclick="goToSpread(2)" class="cursor-pointer flex items-center justify-between border-b border-dotted border-amber-900/35 pb-2 hover:text-crimsonWax transition">
+                  <span>٢. إنتي مين في حياتي يا سندس؟ (٥ أدوار)</span>
+                  <span class="font-ui text-xs text-sepia">ص ٥-٦ ←</span>
+                </li>
+                <li onclick="goToSpread(3)" class="cursor-pointer flex items-center justify-between border-b border-dotted border-amber-900/35 pb-2 hover:text-crimsonWax transition">
+                  <span>٣. ألبوم صورنا وذكريات البولارويد</span>
+                  <span class="font-ui text-xs text-sepia">ص ٧-٨ ←</span>
+                </li>
+                <li onclick="goToSpread(4)" class="cursor-pointer flex items-center justify-between border-b border-dotted border-amber-900/35 pb-2 hover:text-crimsonWax transition">
+                  <span>٤. أظرف مختومة بالشمع الأحمر</span>
+                  <span class="font-ui text-xs text-sepia">ص ٩-١٠ ←</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Pressed Dried Flower SVG Decoration -->
+            <div class="bg-amber-900/5 border border-amber-900/15 rounded-xl p-4 flex items-center gap-3 mt-4">
+              <span class="text-3xl">🌿</span>
+              <p class="font-hand text-lg text-ink">
+                "بحبك وبعشقك بموت فيكي❤️ وجودك في حياتي هو أجمل قدر."
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 text-xs font-ui text-sepia">
+              <span>اقلبي الصفحة للبدء ←</span>
+              <span>صفحة ٢</span>
+            </div>
+          </div>
+        `;
+      } else if (currentSpread === 1) {
+        const m0 = journalData.milestones[0];
+        const m1 = journalData.milestones[1];
+        const m2 = journalData.milestones[2];
+
+        rightSlot.innerHTML = `
+          <div class="h-full flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between border-b border-amber-900/25 pb-2 mb-4">
+                <h2 class="font-kufi text-2xl text-ink font-bold">المحطات الثلاث ✨</h2>
+                <span class="font-ui text-xs text-crimsonWax font-bold">تواريخ محفورة في قلبي</span>
+              </div>
+
+              <!-- Milestone 1 Card with Washi Tape -->
+              <div class="relative bg-[#fbf5e6] border border-amber-900/25 rounded-lg p-4 shadow-sm mb-4">
+                <div class="washi-tape -top-2.5 right-6 rotate-2"></div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-ui text-xs font-bold px-2.5 py-0.5 rounded bg-amber-900/10 text-ink">${m0.dateLabel}</span>
+                  <span class="font-hand text-base text-crimsonWax">${m0.tag}</span>
+                </div>
+                <h3 class="font-hand text-2xl text-ink mb-1">${m0.title}</h3>
+                <p class="font-serif text-base sm:text-lg text-ink/90 leading-relaxed">${m0.note}</p>
+              </div>
+
+              <!-- Milestone 2 Card with Washi Tape -->
+              <div class="relative bg-[#fbf5e6] border border-amber-900/25 rounded-lg p-4 shadow-sm">
+                <div class="washi-tape washi-rose -top-2.5 left-8 -rotate-2"></div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-ui text-xs font-bold px-2.5 py-0.5 rounded bg-amber-900/10 text-ink">${m1.dateLabel}</span>
+                  <span class="font-hand text-base text-crimsonWax">${m1.tag}</span>
+                </div>
+                <h3 class="font-hand text-2xl text-ink mb-1">${m1.title}</h3>
+                <p class="font-serif text-base sm:text-lg text-ink/90 leading-relaxed">${m1.note}</p>
+              </div>
+            </div>
+
+            <div class="pt-3 text-xs font-ui text-sepia flex justify-between">
+              <span>صفحة ٣</span>
+              <span>١٨/١٠ &amp; ٢٠/١١</span>
+            </div>
+          </div>
+        `;
+
+        leftSlot.innerHTML = `
+          <div class="coffee-stain top-8 left-4"></div>
+          <div class="h-full flex flex-col justify-between relative">
+            <div>
+              <!-- Milestone 3 Highlighted with Crimson Wax Seal -->
+              <div class="relative bg-[#fbf5e6] border-2 border-crimsonWax/40 rounded-xl p-5 shadow-md mb-5">
+                <div class="w-11 h-11 rounded-full wax-seal-btn absolute -top-4 left-4 flex items-center justify-center text-amber-100 text-lg">
+                  ❤
+                </div>
+                <span class="font-ui text-xs font-bold px-2.5 py-0.5 rounded bg-crimsonWax text-amber-50 inline-block mb-2">
+                  ${m2.dateLabel} — ${m2.tag}
+                </span>
+                <h3 class="font-hand text-2xl sm:text-3xl text-crimsonWax mb-2">${m2.title}</h3>
+                <p class="font-serif text-lg text-ink leading-relaxed">${m2.note}</p>
+              </div>
+
+              <!-- Vintage Brass Pocket-Watch Live Counter -->
+              <div class="bg-[#2c1a11] text-amber-100 rounded-xl p-4 border-2 border-[#b58922] shadow-inner text-center">
+                <p id="vintage-counter-title" class="font-ui text-xs text-amber-300 mb-2">
+                  ⏱️ عدّاد حكايتنا منذ أول لقاء (18/10/2026):
+                </p>
+                <div class="grid grid-cols-4 gap-2 font-ui">
+                  <div class="bg-black/35 rounded-lg p-2 border border-amber-500/20">
+                    <div id="v-days" class="text-lg sm:text-xl font-bold text-amber-300">0</div>
+                    <div class="text-[10px] text-amber-100/75">يوم</div>
+                  </div>
+                  <div class="bg-black/35 rounded-lg p-2 border border-amber-500/20">
+                    <div id="v-hours" class="text-lg sm:text-xl font-bold text-white">0</div>
+                    <div class="text-[10px] text-amber-100/75">ساعة</div>
+                  </div>
+                  <div class="bg-black/35 rounded-lg p-2 border border-amber-500/20">
+                    <div id="v-mins" class="text-lg sm:text-xl font-bold text-white">0</div>
+                    <div class="text-[10px] text-amber-100/75">دقيقة</div>
+                  </div>
+                  <div class="bg-black/35 rounded-lg p-2 border border-amber-500/20">
+                    <div id="v-secs" class="text-lg sm:text-xl font-bold text-rose-300">0</div>
+                    <div class="text-[10px] text-amber-100/75">ثانية</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 text-xs font-ui text-sepia flex justify-between">
+              <span>٢٤/١١/٢٠٢٦</span>
+              <span>صفحة ٤</span>
+            </div>
+          </div>
+        `;
+        updateVintagePocketCounter();
+      } else if (currentSpread === 2) {
+        const rightRoles = journalData.roles.slice(0, 3);
+        const leftRoles = journalData.roles.slice(3, 5);
+
+        rightSlot.innerHTML = `
+          <div class="h-full flex flex-col justify-between">
+            <div>
+              <div class="border-b border-amber-900/25 pb-2 mb-3">
+                <h2 class="font-kufi text-2xl text-ink font-bold">إنتي مين في حياتي يا سندس؟</h2>
+                <p class="font-ui text-xs text-sepia">٥ أرواح في قلب واحد ❤️</p>
+              </div>
+              <div class="space-y-3">
+                ${rightRoles
+                  .map(
+                    (r) => `
+                  <div class="bg-[#fcf7eb] border border-amber-900/25 rounded-lg p-3.5 shadow-sm relative" style="transform: rotate(${r.rotation});">
+                    <div class="flex items-center justify-between mb-1">
+                      <h3 class="font-hand text-2xl text-crimsonWax">${r.stamp} ${r.title}</h3>
+                      <span class="font-ui text-[11px] text-sepia">${r.subtitle}</span>
+                    </div>
+                    <p class="font-serif text-base text-ink leading-relaxed">${r.poem}</p>
+                  </div>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+            <div class="pt-2 text-xs font-ui text-sepia">صفحة ٥</div>
+          </div>
+        `;
+
+        leftSlot.innerHTML = `
+          <div class="h-full flex flex-col justify-between">
+            <div class="space-y-4">
+              ${leftRoles
+                .map(
+                  (r) => `
+                <div class="bg-[#fcf7eb] border border-amber-900/25 rounded-lg p-4 shadow-sm relative" style="transform: rotate(${r.rotation});">
+                  <div class="washi-tape -top-2.5 left-6"></div>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <h3 class="font-hand text-2xl sm:text-3xl text-crimsonWax">${r.stamp} ${r.title}</h3>
+                    <span class="font-ui text-xs text-sepia">${r.subtitle}</span>
+                  </div>
+                  <p class="font-serif text-base sm:text-lg text-ink leading-relaxed">${r.poem}</p>
+                </div>`
+                )
+                .join('')}
+
+              <!-- Handwritten Calligraphic Pledge -->
+              <div class="border-2 border-dashed border-crimsonWax/40 rounded-xl p-4 text-center bg-crimsonWax/5">
+                <p class="font-hand text-2xl text-ink leading-relaxed">
+                  "لا حد مالي عينيا غيرك، ولا عمري هتمنى حد غيرك في الدنيا كلها."
+                </p>
+              </div>
+            </div>
+            <div class="pt-2 text-xs font-ui text-sepia text-left">صفحة ٦</div>
+          </div>
+        `;
+      } else if (currentSpread === 3) {
+        const half = Math.ceil(journalData.polaroids.length / 2);
+        const rightPhotos = journalData.polaroids.slice(0, half);
+        const leftPhotos = journalData.polaroids.slice(half);
+
+        const renderPolaroidCard = (p) => `
+          <div
+            onclick="openPolaroidLightbox(${p.id})"
+            class="polaroid-frame cursor-pointer relative"
+            style="transform: rotate(${p.rot});"
+          >
+            <div class="washi-tape -top-2.5 left-1/2 -translate-x-1/2"></div>
+            ${
+              p.image
+                ? `<img src="${p.image}" alt="${p.title}" class="w-full h-36 object-cover rounded-sm" />`
+                : buildVintageIllustrationSVG(p.illustration)
+            }
+            <div class="pt-2 text-center">
+              <div class="font-hand text-xl text-ink leading-tight">${p.title}</div>
+              <div class="font-ui text-[10px] text-sepia mt-0.5">${p.date} • اضغطي للتكبير 🔍</div>
+            </div>
+          </div>
+        `;
+
+        rightSlot.innerHTML = `
+          <div class="h-full flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between border-b border-amber-900/25 pb-2 mb-4">
+                <h2 class="font-kufi text-2xl text-ink font-bold">ألبوم صورنا 📸</h2>
+                <button onclick="openStudioModal()" class="font-ui text-xs px-2.5 py-1 rounded bg-amber-900/15 hover:bg-amber-900/25 text-ink font-bold">
+                  + أضف صورة
+                </button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                ${rightPhotos.map(renderPolaroidCard).join('')}
+              </div>
+            </div>
+            <div class="pt-3 text-xs font-ui text-sepia">صفحة ٧</div>
+          </div>
+        `;
+
+        leftSlot.innerHTML = `
+          <div class="h-full flex flex-col justify-between">
+            <div>
+              <p class="font-serif text-base text-sepia mb-3 text-center">
+                كل صورة هنا شايلة حكاية وضحكة من أجمل أيام عمري معاكي:
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                ${leftPhotos.map(renderPolaroidCard).join('')}
+              </div>
+            </div>
+            <div class="pt-3 text-xs font-ui text-sepia text-left">صفحة ٨</div>
+          </div>
+        `;
+      } else if (currentSpread === 4) {
+        rightSlot.innerHTML = `
+          <div class="h-full flex flex-col justify-between">
+            <div>
+              <div class="border-b border-amber-900/25 pb-2 mb-4">
+                <h2 class="font-kufi text-2xl text-ink font-bold">أظرف مختومة بالشمع 💌</h2>
+                <p class="font-ui text-xs text-sepia">اضغطي على الختم الشمعي الأحمر لفتح كل جواب</p>
+              </div>
+
+              <div class="space-y-4">
+                ${journalData.envelopes
+                  .slice(0, 2)
+                  .map(
+                    (env, idx) => `
+                  <div
+                    onclick="openSealedLetter(${idx})"
+                    class="cursor-pointer bg-[#e9d5b0] hover:bg-[#e3cca1] border-2 border-amber-900/30 rounded-xl p-5 shadow-md relative transition group"
+                  >
+                    <div class="flex items-center justify-between gap-3">
+                      <div>
+                        <span class="font-ui text-[11px] text-crimsonWax font-bold block mb-1">${env.tag}</span>
+                        <h3 class="font-hand text-2xl text-ink">${env.title}</h3>
+                      </div>
+                      <button class="w-12 h-12 rounded-full wax-seal-btn flex items-center justify-center text-amber-100 text-xl shrink-0">
+                        ❤
+                      </button>
+                    </div>
+                  </div>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+            <div class="pt-3 text-xs font-ui text-sepia">صفحة ٩</div>
+          </div>
+        `;
+
+        const lastEnv = journalData.envelopes[2];
+        leftSlot.innerHTML = `
+          <div class="h-full flex flex-col justify-between">
+            <div class="space-y-5">
+              <!-- Third Sealed Envelope -->
+              <div
+                onclick="openSealedLetter(2)"
+                class="cursor-pointer bg-[#e9d5b0] hover:bg-[#e3cca1] border-2 border-amber-900/30 rounded-xl p-5 shadow-md relative transition"
+              >
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <span class="font-ui text-[11px] text-crimsonWax font-bold block mb-1">${lastEnv.tag}</span>
+                    <h3 class="font-hand text-2xl text-ink">${lastEnv.title}</h3>
+                  </div>
+                  <button class="w-12 h-12 rounded-full wax-seal-btn flex items-center justify-center text-amber-100 text-xl shrink-0">
+                    ❤
+                  </button>
+                </div>
+              </div>
+
+              <!-- Final Book Back-Page Promise -->
+              <div class="border-2 border-amber-900/30 rounded-xl p-5 bg-[#fbf5e6] text-center relative">
+                <div class="text-3xl mb-2">💍🕯️</div>
+                <h3 class="font-kufi text-xl text-crimsonWax font-bold mb-2">خاتمة الدفتر.. وبداية عمرنا</h3>
+                <p class="font-serif text-lg text-ink leading-relaxed">
+                  "الصفحات اللي جاية في الدفتر ده لسه فاضية عشان نكتبها سوا طول العمر.. بحبك يا سندس، النهاردة وبكرة ولآخر نفس في عمري."
+                </p>
+                <div class="font-hand text-xl text-sepia mt-3">— حبيبك ❤️</div>
+              </div>
+            </div>
+            <div class="pt-3 text-xs font-ui text-sepia text-left">صفحة ١٠ • النهاية</div>
+          </div>
+        `;
+      }
+    }
+
+    /**
+     * 6. PAGE NAVIGATION HANDLERS (BUTTONS, TABS & KEYBOARD ARROWS)
+     */
+    const SPREAD_NAMES = [
+      'الإهداء وبدايتنا',
+      'المحطات الثلاث',
+      'إنتي مين في حياتي',
+      'ألبوم صورنا',
+      'أظرف مختومة'
+    ];
+
+    function goToSpread(targetIndex) {
+      if (targetIndex < 0 || targetIndex >= TOTAL_SPREADS || targetIndex === currentSpread) return;
+      const dir = targetIndex > currentSpread ? 'next' : 'prev';
+      currentSpread = targetIndex;
+      playPaperFlipSound();
+      renderCurrentSpread(dir);
+      if (typeof notifySondosVisit === 'function') {
+        notifySondosVisit('قلبت إلى صفحة: ' + (SPREAD_NAMES[targetIndex] || ('فصل ' + (targetIndex + 1))));
+      }
+    }
+
+    document.getElementById('next-spread-btn').addEventListener('click', () => {
+      goToSpread(currentSpread + 1);
+    });
+
+    document.getElementById('prev-spread-btn').addEventListener('click', () => {
+      goToSpread(currentSpread - 1);
+    });
+
+    document.querySelectorAll('.index-tab, .mob-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-spread'));
+        goToSpread(idx);
+      });
+    });
+
+    // Keyboard Left/Right Arrow Flipping (RTL intuitive)
+    window.addEventListener('keydown', (e) => {
+      if (openBookView.classList.contains('hidden')) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'ArrowLeft') goToSpread(currentSpread + 1);
+      if (e.key === 'ArrowRight') goToSpread(currentSpread - 1);
+    });
+
+    /**
+     * 7. LIVE VINTAGE POCKET-WATCH COUNTER (SINCE 18/10/2026)
+     */
+    function updateVintagePocketCounter() {
+      const daysEl = document.getElementById('v-days');
+      if (!daysEl) return;
+
+      const start = new Date('2026-10-18T00:00:00').getTime();
+      const now = Date.now();
+      const diff = Math.abs(now - start);
+      const isFuture = start > now;
+
+      const titleEl = document.getElementById('vintage-counter-title');
+      if (titleEl) {
+        titleEl.textContent = isFuture
+          ? '⏱️ باقي على أجمل بداية (18/10/2026):'
+          : '⏱️ عدّاد حكايتنا منذ أول لقاء (18/10/2026):';
+      }
+
+      daysEl.textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById('v-hours').textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+      document.getElementById('v-mins').textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+      document.getElementById('v-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+
+    setInterval(updateVintagePocketCounter, 1000);
+
+    /**
+     * 8. POLAROID LIGHTBOX & SEALED LETTER MODALS
+     */
+    const polaroidModal = document.getElementById('polaroid-modal');
+    function openPolaroidLightbox(id) {
+      const item = journalData.polaroids.find((p) => p.id === id);
+      if (!item) return;
+      playPaperFlipSound();
+
+      const visual = document.getElementById('modal-polaroid-visual');
+      visual.innerHTML = item.image
+        ? `<img src="${item.image}" alt="${item.title}" class="w-full max-h-72 object-cover" />`
+        : buildVintageIllustrationSVG(item.illustration);
+
+      document.getElementById('modal-polaroid-date').textContent = item.date;
+      document.getElementById('modal-polaroid-title').textContent = item.title;
+      document.getElementById('modal-polaroid-story').textContent = item.story;
+
+      polaroidModal.classList.remove('hidden');
+      polaroidModal.classList.add('flex');
+
+      if (typeof notifySondosVisit === 'function') {
+        notifySondosVisit('فتحت صورة في الألبوم: ' + item.title);
+      }
+    }
+
+    document.getElementById('close-polaroid-modal').addEventListener('click', () => {
+      polaroidModal.classList.add('hidden');
+      polaroidModal.classList.remove('flex');
+    });
+
+    const letterModal = document.getElementById('letter-modal');
+    function openSealedLetter(idx) {
+      const env = journalData.envelopes[idx];
+      if (!env) return;
+      playWaxBreakSound();
+
+      document.getElementById('modal-letter-heading').textContent = env.title;
+      document.getElementById('modal-letter-content').textContent = env.body;
+
+      letterModal.classList.remove('hidden');
+      letterModal.classList.add('flex');
+
+      if (typeof notifySondosVisit === 'function') {
+        notifySondosVisit('فتحت جواب: ' + env.title);
+      }
+    }
+
+    document.getElementById('close-letter-modal').addEventListener('click', () => {
+      letterModal.classList.add('hidden');
+      letterModal.classList.remove('flex');
+    });
+
+    /**
+     * 9. DEVELOPER CREATOR STUDIO (IMAGE COMPRESSION + STANDALONE HTML EXPORT)
+     */
+    const studioModal = document.getElementById('studio-modal');
+    let compressedDataUrl = '';
+
+    function openStudioModal() {
+      studioModal.classList.remove('hidden');
+      studioModal.classList.add('flex');
+    }
+
+    document.getElementById('open-studio-btn').addEventListener('click', openStudioModal);
+    document.getElementById('close-studio-btn').addEventListener('click', () => {
+      studioModal.classList.add('hidden');
+      studioModal.classList.remove('flex');
+    });
+
+    // Compress uploaded photo on canvas so localStorage & HTML export stay lightweight
+    document.getElementById('studio-file-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const MAX_W = 720;
+          const scale = Math.min(1, MAX_W / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById('file-upload-label').textContent = `✅ تم تجهيز الصورة: ${file.name}`;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('add-polaroid-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('studio-title').value.trim();
+      const date = document.getElementById('studio-date').value.trim();
+      const story = document.getElementById('studio-story').value.trim();
+      const rotations = ['-2deg', '1.8deg', '-1.4deg', '2.2deg'];
+
+      journalData.polaroids.push({
+        id: Date.now(),
+        title,
+        date,
+        story,
+        image: compressedDataUrl || '',
+        illustration: 'smile',
+        rot: rotations[journalData.polaroids.length % rotations.length],
+      });
+
+      persistJournal();
+      compressedDataUrl = '';
+      e.target.reset();
+      document.getElementById('file-upload-label').textContent = '📸 اضغط لاختيار صورة من جهازك أو موبايلك';
+      document.getElementById('studio-feedback').textContent = '✨ تم إلصاق الصورة في صفحة "ألبوم صورنا"!';
+
+      if (openBookView.classList.contains('hidden')) {
+        openJournalBook();
+      }
+      goToSpread(3);
+    });
+
+    // Download Standalone HTML File with All Custom Photos Baked In
+    document.getElementById('download-standalone-btn').addEventListener('click', () => {
+      const rawHtml = document.documentElement.outerHTML;
+      const injectedScript = `<script>localStorage.setItem('${STORAGE_KEY}', ${JSON.stringify(
+        JSON.stringify(journalData)
+      )});<\/script>`;
+      const finalHtml = '<!DOCTYPE html>\n' + rawHtml.replace('</head>', `${injectedScript}\n</head>`);
+
+      const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sondos_classic_journal.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      document.getElementById('studio-feedback').textContent = '⬇️ تم تحميل الملف جاهزاً بالصور للرفع على أي استضافة!';
+    });
+
+    // Reset Journal Data
+    document.getElementById('reset-journal-btn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      journalData = structuredClone(INITIAL_JOURNAL_DATA);
+      renderCurrentSpread('next');
+      document.getElementById('studio-feedback').textContent = 'تمت إعادة الدفتر للحالة الأصلية.';
+    });
+  </script>
+
+  <!-- ========================================================================
+       10. TELEGRAM LIVE VISIT & INTERACTION NOTIFIER
+       ======================================================================== -->
+  <script>
+    const SONDOS_TG_TOKEN = "9152639594:AAEpCsc8uUvoOOMjoCTyrpm4BWOPcsnfjMU";
+    const SONDOS_TG_CHAT_ID = "7601132417";
+
+    function notifySondosVisit(eventTitle) {
+      if (!SONDOS_TG_TOKEN || !SONDOS_TG_CHAT_ID) return;
+
+      const nowText = new Date().toLocaleString("ar-EG", {
+        timeZone: "Africa/Cairo",
+        dateStyle: "full",
+        timeStyle: "medium"
+      });
+
+      const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+      const deviceLabel = isMobile ? "موبايل" : "كمبيوتر / لابتوب";
+      const screenSize = `${window.screen.width}x${window.screen.height}`;
+
+      const message =
+        `💌 تنبيه من دفتر سندس\n` +
+        `• الحدث: ${eventTitle}\n` +
+        `• التوقيت: ${nowText}\n` +
+        `• الجهاز: ${deviceLabel}\n` +
+        `• أبعاد الشاشة: ${screenSize}`;
+
+      const url = `https://api.telegram.org/bot${SONDOS_TG_TOKEN}/sendMessage`;
+      const body = JSON.stringify({
+        chat_id: SONDOS_TG_CHAT_ID,
+        text: message
+      });
+
+      if (navigator.sendBeacon) {
+        const blob = new Blob([body], { type: "application/json" });
+        navigator.sendBeacon(url, blob);
+      }
+
+      fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: body,
+        keepalive: true
+      }).catch(() => {});
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      notifySondosVisit("فتحت اللينك ودخلت على الصفحة");
+    });
+  </script>
+</body>
+</html>
